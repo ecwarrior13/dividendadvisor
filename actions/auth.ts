@@ -66,3 +66,32 @@ export async function signIn(formData: FormData) {
     revalidatePath("/", "layout");
     redirect("/dashboard");
 }
+// In your auth.ts file, replace the existing signInWithGoogle function
+export async function signInWithGoogle() {
+    const supabase = await createClient()
+
+    // Get the current origin for the redirect URL
+    const origin = process.env.NODE_ENV === 'development'
+        ? 'http://localhost:3000'
+        : process.env.NEXT_PUBLIC_HOST_URL
+
+    const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: `${origin}/auth/callback`,
+            queryParams: {
+                access_type: 'offline',
+                prompt: 'consent',
+            },
+        },
+    })
+
+    if (error) {
+        console.error('Error initiating Google sign-in:', error)
+        throw new Error(error.message || 'Failed to initiate Google sign-in')
+    }
+
+    if (data.url) {
+        redirect(data.url)
+    }
+}
