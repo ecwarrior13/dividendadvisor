@@ -41,6 +41,8 @@ export function DashboardCards() {
       } else {
         toast.error("Invalid YouTube URL");
       }
+    } else if (card?.id === 6) {
+      router.push(`/dividends`);
     } else {
       router.push(
         `/agent/${id}?input=${encodeURIComponent(card?.inputValue || "")}`

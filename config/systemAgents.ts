@@ -1,5 +1,5 @@
 
-import { Dumbbell, Globe, type LucideIcon, PhoneCall, UserRound } from "lucide-react"
+import { Dumbbell, Globe, PiggyBank, type LucideIcon, PhoneCall, UserRound } from "lucide-react"
 export interface CardData {
     id: number;
     title: string;
@@ -65,6 +65,17 @@ export const cardData: CardData[] = [
         description: "A system agent that will research a topic and provide a summary of the information.",
         inputLabel: "AI X Researcher",
         inputPlaceholder: "Enter the destination you want to visit",
+        inputValue: "",
+        inputRequired: true,
+    },
+    {
+        id: 6,
+        title: "Dividend Tracker",
+        icon: PiggyBank,
+        chatTitle: "AI Dividend tracker",
+        description: "An Ai agent that will become the best financial investor, provide insights, and guidenance.",
+        inputLabel: "AI Dividend",
+        inputPlaceholder: "Enter the name of your portfolio",
         inputValue: "",
         inputRequired: true,
     }
